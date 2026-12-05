@@ -1,0 +1,71 @@
+/*
+WARNING: Do NOT edit the input and output ports in this file in a text
+editor if you plan to continue editing the block that represents it in
+the Block Editor! File corruption is VERY likely to occur.
+*/
+/*
+Copyright (C) 2026  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+*/
+(header "symbol" (version "1.1"))
+(symbol
+	(rect 0 0 216 168)
+	(text "rx_gpio" (rect 86 0 115 12)(font "Arial" (font_size 11)))
+	(text "inst" (rect 8 152 20 164)(font "Arial" ))
+	(port
+		(pt 0 76)
+		(input)
+		(text "ck" (rect 0 0 9 12)(font "Arial" (font_size 8)))
+		(text "ck" (rect 4 65 16 76)(font "Arial" (font_size 8)))
+		(line (pt 0 76)(pt 68 76)(line_width 1))
+	)
+	(port
+		(pt 0 126)
+		(input)
+		(text "pad_in[4..0]" (rect 0 0 47 12)(font "Arial" (font_size 8)))
+		(text "pad_in[4..0]" (rect 4 115 76 126)(font "Arial" (font_size 8)))
+		(line (pt 0 126)(pt 68 126)(line_width 3))
+	)
+	(port
+		(pt 216 76)
+		(output)
+		(text "dout[9..0]" (rect 0 0 36 12)(font "Arial" (font_size 8)))
+		(text "dout[9..0]" (rect 174 65 234 76)(font "Arial" (font_size 8)))
+		(line (pt 216 76)(pt 153 76)(line_width 3))
+	)
+	(drawing
+		(text "ck" (rect 56 46 124 105)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 73 71 182 152)(font "Arial" (color 0 0 0)))
+		(text "dout" (rect 154 46 332 105)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 123 71 282 152)(font "Arial" (color 0 0 0)))
+		(text "pad_in" (rect 30 96 96 205)(font "Arial" (color 128 0 0)(font_size 9)))
+		(text "export" (rect 73 121 182 252)(font "Arial" (color 0 0 0)))
+		(text " system " (rect 186 151 420 312)(font "Arial" ))
+		(line (pt 68 34)(pt 153 34)(line_width 1))
+		(line (pt 153 34)(pt 153 151)(line_width 1))
+		(line (pt 68 151)(pt 153 151)(line_width 1))
+		(line (pt 68 34)(pt 68 151)(line_width 1))
+		(line (pt 69 55)(pt 69 80)(line_width 1))
+		(line (pt 70 55)(pt 70 80)(line_width 1))
+		(line (pt 152 55)(pt 152 80)(line_width 1))
+		(line (pt 151 55)(pt 151 80)(line_width 1))
+		(line (pt 69 105)(pt 69 130)(line_width 1))
+		(line (pt 70 105)(pt 70 130)(line_width 1))
+		(line (pt 0 0)(pt 216 0)(line_width 1))
+		(line (pt 216 0)(pt 216 168)(line_width 1))
+		(line (pt 0 168)(pt 216 168)(line_width 1))
+		(line (pt 0 0)(pt 0 168)(line_width 1))
+	)
+)

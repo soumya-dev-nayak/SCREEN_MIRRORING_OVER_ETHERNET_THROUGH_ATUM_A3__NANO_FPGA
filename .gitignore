@@ -1,0 +1,36 @@
+﻿# Quartus generated databases
+db/
+incremental_db/
+qdb/
+dni/
+build/
+tmp-clearbox/
+
+# Compilation outputs
+output_files/
+
+# Quartus workspace and backups
+*.qws
+*.bak
+
+# Simulation generated files
+*.vcd
+*.vvp
+*.wlf
+
+# Generated reports and save views
+*_save_view.txt
+hold_failures.txt
+setup_failures.txt
+
+# Temporary files
+*.tmp
+*.log
+*.jou
+
+# Operating system
+Thumbs.db
+.DS_Store
+
+# Editors
+.vscode/

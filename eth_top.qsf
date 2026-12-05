@@ -1,0 +1,190 @@
+# -------------------------------------------------------------------------- #
+#
+# Copyright (C) 2026  Altera Corporation. All rights reserved.
+# Your use of Altera Corporation's design tools, logic functions 
+# and other software and tools, and any partner logic 
+# functions, and any output files from any of the foregoing 
+# (including device programming or simulation files), and any 
+# associated documentation or information are expressly subject 
+# to the terms and conditions of the Altera Program License 
+# Subscription Agreement, the Altera Quartus Prime License Agreement,
+# the Altera IP License Agreement, or other applicable license
+# agreement, including, without limitation, that your use is for
+# the sole purpose of programming logic devices manufactured by
+# Altera and sold by Altera or its authorized distributors.  Please
+# refer to the Altera Software License Subscription Agreements 
+# on the Quartus Prime software download page.
+#
+# -------------------------------------------------------------------------- #
+#
+# Quartus Prime
+# Version 26.1.1 Build 130 08/06/2026 SC Pro Edition
+# Date created = 16:02:53  December 03, 2026
+#
+# -------------------------------------------------------------------------- #
+set_global_assignment -name TOP_LEVEL_ENTITY eth_top
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION 26.1.1
+set_global_assignment -name LAST_QUARTUS_VERSION "26.1.1 Pro Edition"
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY output_files
+set_global_assignment -name FAMILY "Agilex 3"
+set_global_assignment -name DEVICE A3CZ135BB18AE7S
+set_global_assignment -name POWER_APPLY_THERMAL_MARGIN ADDITIONAL
+
+
+# ---- Design sources (synthesizable RTL only) ----
+set_global_assignment -name VERILOG_FILE rtl/video_timing.v
+set_global_assignment -name VERILOG_FILE rtl/TFP410_I2C.v
+set_global_assignment -name VERILOG_FILE rtl/sync_delay.v
+set_global_assignment -name VERILOG_FILE rtl/RESET_DELY.v
+set_global_assignment -name VERILOG_FILE rtl/pixel_proc.v
+set_global_assignment -name VERILOG_FILE rtl/img_reader.v
+set_global_assignment -name VERILOG_FILE rtl/I2C_WRITE_POINTER.v
+set_global_assignment -name VERILOG_FILE rtl/I2C_WRITE.v
+set_global_assignment -name VERILOG_FILE rtl/I2C_READ_DATA.v
+set_global_assignment -name VERILOG_FILE rtl/frame_buffer.v
+set_global_assignment -name VERILOG_FILE rtl/CLOCKMEM.v
+set_global_assignment -name VERILOG_FILE rtl/mac_rx.v
+set_global_assignment -name VERILOG_FILE rtl/rgmii_rx_capture.v
+set_global_assignment -name VERILOG_FILE rtl/eth_top.v
+set_global_assignment -name VERILOG_FILE rtl/mdio_master.v
+set_global_assignment -name VERILOG_FILE rtl/phy_probe.v
+set_global_assignment -name VERILOG_FILE rtl/phy_report.v
+set_global_assignment -name VERILOG_FILE rtl/uart_tx.v
+set_global_assignment -name VERILOG_FILE rtl/udp_rx.v
+
+
+# ---- IP FILES ----
+set_global_assignment -name IP_FILE ip/reset_release.ip
+set_global_assignment -name IP_FILE ip/rx_gpio.ip
+set_global_assignment -name BOARD default
+set_global_assignment -name IP_FILE ip/V_PLL.ip
+
+
+# ---- Constraints ----
+set_global_assignment -name SDC_FILE eth_top.sdc
+
+# ---- PIN ASSIGNMENTS ----
+
+set_location_assignment PIN_K43  -to CLOCK0_50
+set_instance_assignment -name IO_STANDARD "1.2-V"        -to CLOCK0_50
+set_location_assignment PIN_E2   -to KEY[0]
+set_location_assignment PIN_K3   -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to KEY[1]
+set_location_assignment PIN_AG2  -to LED[0]
+set_location_assignment PIN_AM6  -to LED[1]
+set_location_assignment PIN_AF1  -to LED[2]
+set_location_assignment PIN_AF2  -to LED[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to LED[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to LED[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to LED[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to LED[3]
+set_location_assignment PIN_T6   -to FPGA_UART_TX
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to FPGA_UART_TX
+
+# ---- Ethernet PHY (DP83867, RGMII bank 6E, 1.8-V LVCMOS) ----
+set_location_assignment PIN_AT9  -to NET_RX_CLK
+set_location_assignment PIN_AU4  -to NET_RX_CTRL
+set_location_assignment PIN_BF12 -to NET_RX_DATA[0]
+set_location_assignment PIN_BF9  -to NET_RX_DATA[1]
+set_location_assignment PIN_BB12 -to NET_RX_DATA[2]
+set_location_assignment PIN_BH3  -to NET_RX_DATA[3]
+set_location_assignment PIN_AY6  -to NET_TX_CLK
+set_location_assignment PIN_AU6  -to NET_TX_CTRL
+set_location_assignment PIN_BH10 -to NET_TX_DATA[0]
+set_location_assignment PIN_BK10 -to NET_TX_DATA[1]
+set_location_assignment PIN_BM2  -to NET_TX_DATA[2]
+set_location_assignment PIN_BM3  -to NET_TX_DATA[3]
+set_location_assignment PIN_BB9  -to NET_MDC
+set_location_assignment PIN_BH7  -to NET_MDIO
+set_location_assignment PIN_AW12 -to NET_RESET_n
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_RX_CLK
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_RX_CTRL
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_RX_DATA[0]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_RX_DATA[1]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_RX_DATA[2]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_RX_DATA[3]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_TX_CLK
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_TX_CTRL
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_TX_DATA[0]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_TX_DATA[1]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_TX_DATA[2]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_TX_DATA[3]
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_MDC
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_MDIO
+set_instance_assignment -name IO_STANDARD "1.8-V LVCMOS" -to NET_RESET_n
+
+# ---- Switches ----
+set_location_assignment PIN_A19 -to SW[0]
+set_location_assignment PIN_B24 -to SW[1]
+set_instance_assignment -name IO_STANDARD "1.2-V" -to SW[0] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to SW[1] -entity eth_top
+
+# ---- HDMI (TFP410) ----
+set_location_assignment PIN_M2 -to HDMI_I2C_SCL
+set_location_assignment PIN_N2 -to HDMI_I2C_SDA
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_I2C_SCL -entity eth_top
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_I2C_SDA -entity eth_top
+
+set_location_assignment PIN_R52 -to HDMI_TX_HS
+set_location_assignment PIN_N52 -to HDMI_TX_VS
+set_location_assignment PIN_R51 -to HDMI_TX_DE
+set_location_assignment PIN_L51 -to HDMI_TX_CLK_p
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_HS -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_VS -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_DE -entity eth_top
+set_instance_assignment -name IO_STANDARD "DIFFERENTIAL 1.2-V SSTL" -to HDMI_TX_CLK_p -entity eth_top
+
+set_location_assignment PIN_G52 -to HDMI_TX_D[0]
+set_location_assignment PIN_J52 -to HDMI_TX_D[1]
+set_location_assignment PIN_G51 -to HDMI_TX_D[2]
+set_location_assignment PIN_J51 -to HDMI_TX_D[3]
+set_location_assignment PIN_M51 -to HDMI_TX_D[4]
+set_location_assignment PIN_H43 -to HDMI_TX_D[5]
+set_location_assignment PIN_A34 -to HDMI_TX_D[6]
+set_location_assignment PIN_A29 -to HDMI_TX_D[7]
+set_location_assignment PIN_B29 -to HDMI_TX_D[8]
+set_location_assignment PIN_B27 -to HDMI_TX_D[9]
+set_location_assignment PIN_A26 -to HDMI_TX_D[10]
+set_location_assignment PIN_B26 -to HDMI_TX_D[11]
+set_location_assignment PIN_A31 -to HDMI_TX_D[12]
+set_location_assignment PIN_H35 -to HDMI_TX_D[13]
+set_location_assignment PIN_A37 -to HDMI_TX_D[14]
+set_location_assignment PIN_F35 -to HDMI_TX_D[15]
+set_location_assignment PIN_F40 -to HDMI_TX_D[16]
+set_location_assignment PIN_F32 -to HDMI_TX_D[17]
+set_location_assignment PIN_V52 -to HDMI_TX_D[18]
+set_location_assignment PIN_K35 -to HDMI_TX_D[19]
+set_location_assignment PIN_V51 -to HDMI_TX_D[20]
+set_location_assignment PIN_K32 -to HDMI_TX_D[21]
+set_location_assignment PIN_K40 -to HDMI_TX_D[22]
+set_location_assignment PIN_A24 -to HDMI_TX_D[23]
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[0] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[1] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[2] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[3] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[4] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[5] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[6] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[7] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[8] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[9] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[10] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[11] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[12] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[13] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[14] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[15] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[16] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[17] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[18] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[19] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[20] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[21] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[22] -entity eth_top
+set_instance_assignment -name IO_STANDARD "1.2-V" -to HDMI_TX_D[23] -entity eth_top
+
+set_location_assignment PIN_J2 -to HDMI_ISEL
+set_location_assignment PIN_J1 -to HDMI_PD_n
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_ISEL -entity eth_top
+set_instance_assignment -name IO_STANDARD "3.3-V LVCMOS" -to HDMI_PD_n -entity eth_top
